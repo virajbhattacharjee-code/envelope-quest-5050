@@ -21,6 +21,67 @@ input,select{width:100%;background:#091715;color:var(--text);border:1px solid va
 
 /* Credit Card Reuse Trap */
 .cc-field{margin:10px 0}.cc-panel{padding:15px;background:#142925;border:1px solid var(--line);border-radius:15px;margin:10px 0}.cc-milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cc-milestone{font-size:11px;text-align:center;padding:9px 3px;background:#142925;border:1px solid var(--line);border-radius:10px;color:var(--muted)}.cc-milestone.done{border-color:#287d64;color:var(--green)}
+
+/* Premium motion & interaction layer */
+:root{--bg:#070f13;--panel:#101e25;--panel2:#172b32;--line:#29434a;--text:#f3fafb;--muted:#9eb3b9;--green:#65e6b2;--gold:#f6d27a;--accent:#75a7ff;--shadow:0 18px 55px #0005}
+body{background:radial-gradient(ellipse at 8% -8%,#17443b 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#182f49 0,transparent 34%),linear-gradient(155deg,#09171b,#070f13 62%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#b8e8d8 0.65px,transparent .65px);background-size:24px 24px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+main{position:relative;isolation:isolate;padding-top:24px}
+.logo{background:linear-gradient(145deg,#1d5949,#14342f);border-color:#3a7764;box-shadow:0 8px 28px #2dd49a25;animation:logoFloat 5s ease-in-out infinite}
+h1{letter-spacing:-.55px}.sub{letter-spacing:.1px}
+.card,.home-card,.home-hero{box-shadow:var(--shadow);backdrop-filter:blur(14px);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.card:hover,.home-card:hover{transform:translateY(-2px);border-color:#3b7067;box-shadow:0 22px 58px #0006}
+.home-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 5%,#2b7458 0,transparent 42%),linear-gradient(135deg,#153d35,#102321 65%);border-color:#397b67}
+.home-hero:after{content:"✦";position:absolute;right:24px;top:18px;font-size:82px;color:#a2f8d0;opacity:.1;transform:rotate(14deg);animation:slowSpin 22s linear infinite}
+.eyebrow{letter-spacing:2.2px}
+button{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s}
+button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 22px #0003}
+button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff20 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s}
+button:not(:disabled):hover:after{transform:translateX(130%)}
+button.secondary{background:linear-gradient(145deg,#1b353b,#14272d)}
+button.danger-button{background:linear-gradient(145deg,#572b2a,#3c2222)}
+.progress{height:11px;background:#1b3438;box-shadow:inset 0 1px 4px #0006}
+.progress span{background:linear-gradient(90deg,#39bf91,#9af2cc);border-radius:20px;box-shadow:0 0 18px #65e6b277;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.env{border-radius:10px;transition:transform .2s,background .2s,border-color .2s;box-shadow:0 3px 9px #0002}
+.env:not(.done):hover{transform:translateY(-3px) rotate(-1deg);border-color:#63cfa6;background:#1b4037}
+.env.done{animation:popIn .42s cubic-bezier(.2,1.5,.5,1);background:linear-gradient(145deg,#17684e,#124333);border-color:#55c99b}
+.tabs,.timer-stat,.status,.cc-panel{backdrop-filter:blur(10px)}
+.menu-panel{animation:menuIn .2s ease-out;box-shadow:0 24px 60px #0009;backdrop-filter:blur(18px)}
+.menu-item{border-radius:11px;transition:background .18s,transform .18s}
+.menu-item:hover{transform:translateX(3px)}
+.page-section{animation:pageIn .36s cubic-bezier(.2,.8,.2,1)}
+.section-heading{margin-top:24px}
+.section-heading h2{letter-spacing:-.8px}
+.timer-feature,.timer-queued{transition:transform .25s,border-color .25s,box-shadow .25s}
+.timer-feature{background:radial-gradient(ellipse at top right,#1b4a3d,#142925 70%);box-shadow:0 12px 32px #0003}
+.timer-feature .clock{text-shadow:0 0 28px #65e6b255;letter-spacing:2px}
+.clock{font-variant-numeric:tabular-nums}
+input,select{background:#0b1a1e;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:#58c99f;box-shadow:0 0 0 3px #58c99f20;outline:0}
+.home-icon,.section-icon{filter:drop-shadow(0 5px 10px #0005)}
+.made-by{opacity:.8}
+#toastHost{position:fixed;z-index:1000;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.toast{max-width:480px;width:100%;padding:14px 17px;border:1px solid #47776b;border-radius:16px;background:#102b27ee;color:#f2fffa;box-shadow:0 18px 50px #0009;backdrop-filter:blur(18px);display:flex;align-items:center;gap:11px;animation:toastIn .35s cubic-bezier(.2,.9,.2,1)}
+.toast-mark{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;background:#245b48;color:#aaffd8;font-weight:900}
+#modalHost{position:fixed;z-index:1100;inset:0;display:none;align-items:center;justify-content:center;padding:22px;background:#02090bd9;backdrop-filter:blur(9px)}
+#modalHost.open{display:flex;animation:fadeIn .18s ease-out}
+.modal-card{width:min(100%,420px);padding:23px;border:1px solid #3a665e;border-radius:23px;background:linear-gradient(145deg,#172e30,#0e1d22);box-shadow:0 30px 90px #000b;animation:modalIn .28s cubic-bezier(.18,.9,.3,1.2)}
+.modal-card h3{font-size:21px;margin:0 0 9px;letter-spacing:-.4px}
+.modal-card p{color:#b3c8c8;line-height:1.55;margin:0 0 20px}
+.modal-actions{display:flex;gap:9px}.modal-actions button{flex:1}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{0%{transform:scale(.7)}75%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes slowSpin{to{transform:rotate(374deg)}}
+@media(max-width:420px){main{padding-left:13px;padding-right:13px}.card{padding:15px;border-radius:18px}.home-hero{padding:24px 18px}.tabs{gap:6px}.tab{font-size:13px;padding:11px 5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body><main>
@@ -73,8 +134,15 @@ input,select{width:100%;background:#091715;color:var(--text);border:1px solid va
  <div class="card"><h3 style="margin-top:0">Account</h3><p class="note">Set the name displayed in your app. This profile is stored on this device only.</p><label for="profileName">Your name</label><input id="profileName" maxlength="40" placeholder="Enter your name"><button id="saveProfile">Save name</button><p id="profileMessage" class="note" aria-live="polite"></p><div class="status">Login accounts and password sign-in are not available in this version. Your progress is stored locally on this device, not in an online account.</div></div>
 </section>
 </main>
+<div id="toastHost" aria-live="polite" aria-atomic="true"></div><div id="modalHost" role="presentation"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle">Are you sure?</h3><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" class="secondary">Cancel</button><button id="modalConfirm">Confirm</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
+
+let toastTimer;
+function toast(message,kind='success'){const host=$('toastHost');host.innerHTML='<div class="toast"><span class="toast-mark">'+(kind==='error'?'!':'✓')+'</span><span>'+escapeHtml(message)+'</span></div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{host.innerHTML=''},3200)}
+function askConfirm(message,confirmLabel='Continue'){return new Promise(resolve=>{const host=$('modalHost');$('modalMessage').textContent=message;$('modalConfirm').textContent=confirmLabel;host.classList.add('open');const finish=value=>{host.classList.remove('open');$('modalConfirm').removeEventListener('click',yes);$('modalCancel').removeEventListener('click',no);host.removeEventListener('click',outside);document.removeEventListener('keydown',escape);resolve(value)};const yes=()=>finish(true),no=()=>finish(false),outside=e=>{if(e.target===host)no()},escape=e=>{if(e.key==='Escape')no()};$('modalConfirm').addEventListener('click',yes);$('modalCancel').addEventListener('click',no);host.addEventListener('click',outside);document.addEventListener('keydown',escape)})}
+window.alert=(message)=>toast(String(message),'error');
+
 const CC='eq5050_credit_card_challenge_v1', PAY='eq5050_payday_settings_v1';
 const KEY='eq5050_state_v1', TIMER='eq5050_48h_timer_v1', TIMERS='eq5050_48h_timers_v2', HISTORY='eq5050_decision_history_v1';
 let state;try{state=JSON.parse(localStorage.getItem(KEY)||'{"saved":[]}')}catch{state={saved:[]}}if(!state||!Array.isArray(state.saved))state={saved:[]};
@@ -86,15 +154,15 @@ function saveHistory(h){localStorage.setItem(HISTORY,JSON.stringify(h));renderHi
 function getTimers(){try{const v=JSON.parse(localStorage.getItem(TIMERS));if(Array.isArray(v))return v}catch{};try{const old=JSON.parse(localStorage.getItem(TIMER)||'null');if(old&&typeof old==='object'){const migrated=[{...old,id:old.id||'legacy-'+old.startedAt}];localStorage.setItem(TIMERS,JSON.stringify(migrated));localStorage.removeItem(TIMER);return migrated}}catch{}return []}
 function setTimers(list){localStorage.setItem(TIMERS,JSON.stringify(list));renderTimers()}
 function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function render(){const total=state.saved.reduce((a,n)=>a+n,0),count=state.saved.length,pct=total/5050*100;$('savedTotal').textContent=money(total);$('savedCount').textContent=count+' of 100 envelopes';$('percent').textContent=Math.floor(pct)+'%';$('progressBar').style.width=pct+'%';$('remaining').textContent=(100-count)+' remaining';$('envelopes').innerHTML=Array.from({length:100},(_,i)=>i+1).map(n=>`<button class="env ${state.saved.includes(n)?'done':''}" data-num="${n}" title="£${n}">${state.saved.includes(n)?'✓':'£'+n}</button>`).join('');document.querySelectorAll('.env').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.num;if(state.saved.includes(n))return;if(confirm('Mark envelope £'+n+' as saved?')){state.saved.push(n);state.saved.sort((a,b)=>a-b);persist()}}));updateDraw()}
+function render(){const total=state.saved.reduce((a,n)=>a+n,0),count=state.saved.length,pct=total/5050*100;$('savedTotal').textContent=money(total);$('savedCount').textContent=count+' of 100 envelopes';$('percent').textContent=Math.floor(pct)+'%';$('progressBar').style.width=pct+'%';$('remaining').textContent=(100-count)+' remaining';$('envelopes').innerHTML=Array.from({length:100},(_,i)=>i+1).map(n=>`<button class="env ${state.saved.includes(n)?'done':''}" data-num="${n}" title="£${n}">${state.saved.includes(n)?'✓':'£'+n}</button>`).join('');document.querySelectorAll('.env').forEach(b=>b.addEventListener('click',async()=>{const n=+b.dataset.num;if(state.saved.includes(n))return;if(await askConfirm('Mark envelope £'+n+' as saved?','Mark as saved')){state.saved.push(n);state.saved.sort((a,b)=>a-b);persist();toast('Envelope £'+n+' saved. Nice progress!')}}));updateDraw()}
 function updateDraw(){$('drawCount').textContent=drawn.length+' / 8';$('drawn').textContent=drawn.length?drawn.map(n=>'£'+n).join('  ·  '):'Choose a category to draw an envelope.';$('drawTotal').textContent=money(drawn.reduce((sum,n)=>sum+n,0));$('markDraw').disabled=drawn.length<2}
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{if(drawn.length>=8)return alert('Maximum 8 envelopes per payday.');const ranges={small:[1,20],medium:[21,60],big:[61,100]},[lo,hi]=ranges[b.dataset.cat],available=[];for(let n=lo;n<=hi;n++)if(!state.saved.includes(n)&&!drawn.includes(n))available.push(n);if(!available.length)return alert('No envelopes left in this category.');drawn.push(available[Math.floor(Math.random()*available.length)]);updateDraw()});
 $('clearDraw').onclick=()=>{drawn=[];updateDraw()};$('markDraw').onclick=()=>{if(drawn.length<2)return;state.saved=[...new Set([...state.saved,...drawn])].sort((a,b)=>a-b);drawn=[];persist()};
 function downloadBackup(){const backup={format:'2027-challenge-backup',version:3,exportedAt:new Date().toISOString(),state,timers:getTimers(),decisionHistory:getHistory(),creditChallenge:getCC(),paydaySettings:getPay()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='2027-challenge-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportBtn').onclick=downloadBackup;
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||!data.state||!Array.isArray(data.state.saved))throw new Error('This does not look like a 2027 Challenge backup.');if(!confirm('Import this backup? Your current savings, timers and decision history will be replaced by the backup contents.'))return;const cleanSaved=[...new Set(data.state.saved.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100))].sort((a,b)=>a-b);state={...data.state,saved:cleanSaved};const importedTimers=Array.isArray(data.timers)?data.timers:(data.timer?[data.timer]:[]);const cleanTimers=importedTimers.filter(t=>t&&Number.isFinite(Number(t.endsAt))).map((t,i)=>({...t,id:t.id||'import-'+Date.now()+'-'+i,startedAt:Number(t.startedAt)||Date.now(),endsAt:Number(t.endsAt),item:String(t.item||''),price:Number(t.price)>0?Number(t.price):null}));const hist=Array.isArray(data.decisionHistory)?data.decisionHistory:[];localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(TIMERS,JSON.stringify(cleanTimers));localStorage.removeItem(TIMER);localStorage.setItem(HISTORY,JSON.stringify(hist));if(data.creditChallenge)localStorage.setItem(CC,JSON.stringify(data.creditChallenge));else localStorage.removeItem(CC);if(data.paydaySettings)localStorage.setItem(PAY,JSON.stringify(data.paydaySettings));else localStorage.removeItem(PAY);drawn=[];render();renderTimers();renderHistory();alert('Backup imported, including timers and decision history.');}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});
-$('resetBtn').onclick=()=>{if(confirm('Reset envelope savings progress only? Your timers and decision history will be kept.')){state={saved:[]};persist()}};
+$('importFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||!data.state||!Array.isArray(data.state.saved))throw new Error('This does not look like a 2027 Challenge backup.');if(!(await askConfirm('Import this backup? Your current savings, timers and decision history will be replaced by the backup contents.','Import backup')))return;const cleanSaved=[...new Set(data.state.saved.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100))].sort((a,b)=>a-b);state={...data.state,saved:cleanSaved};const importedTimers=Array.isArray(data.timers)?data.timers:(data.timer?[data.timer]:[]);const cleanTimers=importedTimers.filter(t=>t&&Number.isFinite(Number(t.endsAt))).map((t,i)=>({...t,id:t.id||'import-'+Date.now()+'-'+i,startedAt:Number(t.startedAt)||Date.now(),endsAt:Number(t.endsAt),item:String(t.item||''),price:Number(t.price)>0?Number(t.price):null}));const hist=Array.isArray(data.decisionHistory)?data.decisionHistory:[];localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(TIMERS,JSON.stringify(cleanTimers));localStorage.removeItem(TIMER);localStorage.setItem(HISTORY,JSON.stringify(hist));if(data.creditChallenge)localStorage.setItem(CC,JSON.stringify(data.creditChallenge));else localStorage.removeItem(CC);if(data.paydaySettings)localStorage.setItem(PAY,JSON.stringify(data.paydaySettings));else localStorage.removeItem(PAY);drawn=[];render();renderTimers();renderHistory();alert('Backup imported, including timers and decision history.');}catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}});
+$('resetBtn').onclick=async()=>{if(await askConfirm('Reset envelope savings progress only? Your timers and decision history will be kept.','Reset savings')){state={saved:[]};persist()}};
 function showPage(page){const pages={home:'homePage',saving:'savings',spending:'waiting',credit:'creditPage',settings:'settingsPage'};Object.entries(pages).forEach(([key,id])=>$(id).classList.toggle('hidden',key!==page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('mainMenu').classList.add('hidden');$('menuButton').setAttribute('aria-expanded','false');window.scrollTo(0,0)}$('menuButton').onclick=()=>{const open=$('mainMenu').classList.contains('hidden');$('mainMenu').classList.toggle('hidden',!open);$('menuButton').setAttribute('aria-expanded',String(open))};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));document.addEventListener('click',e=>{if(!$('mainMenu').contains(e.target)&&!$('menuButton').contains(e.target)){$('mainMenu').classList.add('hidden');$('menuButton').setAttribute('aria-expanded','false')}});
 function fmt(ms){let s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':')}
 function renderTimers(){
@@ -112,7 +180,7 @@ function renderTimers(){
  }
  $('timerList').innerHTML=timerCard(timers[0],true)+timers.slice(1).map(t=>timerCard(t,false)).join('');
  document.querySelectorAll('[data-decision]').forEach(btn=>btn.onclick=()=>saveDecision(btn.dataset.id,btn.dataset.decision==='bought'?'Bought it':"Didn't buy"));
- document.querySelectorAll('[data-cancel]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.cancel;if(confirm('Cancel this timer? It will not be added to decision history.'))setTimers(getTimers().filter(t=>t.id!==id))});
+ document.querySelectorAll('[data-cancel]').forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.cancel;if(await askConfirm('Cancel this timer? It will not be added to decision history.','Cancel timer'))setTimers(getTimers().filter(t=>t.id!==id))});
 }
 
 function getPay(){try{return JSON.parse(localStorage.getItem(PAY)||'null')}catch{return null}}
@@ -136,10 +204,10 @@ $('savePayday').onclick=()=>{const frequency=$('payFrequency').value,nextDate=$(
 $('payFrequency').onchange=payPreview;$('nextPayday').onchange=payPreview;
 $('ccWalk').onclick=()=>{const v=ccForm();if(!v)return;ccDecision(v.item,v.price,v.reason,'Walked away');$('ccMessage').textContent='Recorded. You resisted this temptation — challenge continues.';$('ccItem').value=$('ccPrice').value=$('ccReason').value='';renderCC()};
 $('ccWait').onclick=()=>{const v=ccForm();if(!v)return;const now=Date.now(),timers=getTimers();timers.push({id:'t-'+now+'-'+Math.random().toString(36).slice(2,8),startedAt:now,endsAt:now+48*60*60*1000,item:v.item,price:v.price,reason:v.reason,creditChallenge:true});ccDecision(v.item,v.price,v.reason,'Wait 48 hours');setTimers(timers);$('ccMessage').textContent='Added to your existing 48 Hours Rule timer queue. Your challenge continues.';$('ccItem').value=$('ccPrice').value=$('ccReason').value='';renderCC()};
-$('ccBuy').onclick=()=>{const v=ccForm();if(!v)return;if(!confirm('You are choosing to buy an unnecessary item. This will break your current challenge. Continue?'))return;ccDecision(v.item,v.price,v.reason,'Bought anyway');ccBreak('Unnecessary purchase',v.item,v.price);$('ccMessage').textContent='Purchase recorded. This challenge has been broken; the next cycle starts on payday.';$('ccItem').value=$('ccPrice').value=$('ccReason').value='';};
+$('ccBuy').onclick=async()=>{const v=ccForm();if(!v)return;if(!(await askConfirm('You are choosing to buy an unnecessary item. This will break your current challenge. Continue?','Buy anyway')))return;ccDecision(v.item,v.price,v.reason,'Bought anyway');ccBreak('Unnecessary purchase',v.item,v.price);$('ccMessage').textContent='Purchase recorded. This challenge has been broken; the next cycle starts on payday.';$('ccItem').value=$('ccPrice').value=$('ccReason').value='';};
 function ccCheck(value){if(!ccActive())return alert('There is no active challenge today.');const cc=getCC(),key=dateKey(new Date());cc.cycle.checkins=cc.cycle.checkins||{};cc.cycle.checkins[key]=value;if(value==='Yes, unnecessary purchase')ccBreak('Daily check-in: unnecessary purchase');else putCC(cc);renderCC()}
-$('ccConfirmClear').onclick=()=>{if(!confirm('Confirm your credit-card balance is £0? The first challenge will start on your selected payday.'))return;const cc=getCC()||{history:[],decisions:[],checkins:{},cycle:null};cc.initialBalanceConfirmed=true;putCC(cc);renderCC()};
-$('ccCheckNo').onclick=()=>ccCheck('No unnecessary purchase');$('ccCheckYes').onclick=()=>{if(confirm('Confirm that you made an unnecessary credit-card purchase? This breaks the challenge.'))ccCheck('Yes, unnecessary purchase')};$('ccCheckUnsure').onclick=()=>ccCheck('Not sure');
+$('ccConfirmClear').onclick=async()=>{if(!(await askConfirm('Confirm your credit-card balance is £0? The first challenge will start on your selected payday.','Confirm £0 balance')))return;const cc=getCC()||{history:[],decisions:[],checkins:{},cycle:null};cc.initialBalanceConfirmed=true;putCC(cc);renderCC()};
+$('ccCheckNo').onclick=()=>ccCheck('No unnecessary purchase');$('ccCheckYes').onclick=async()=>{if(await askConfirm('Confirm that you made an unnecessary credit-card purchase? This breaks the challenge.','Confirm purchase'))ccCheck('Yes, unnecessary purchase')};$('ccCheckUnsure').onclick=()=>ccCheck('Not sure');
 function saveDecision(id,decision){const timers=getTimers(),t=timers.find(x=>x.id===id);if(!t||t.endsAt>Date.now())return;const h=getHistory();h.push({item:t.item||'',price:t.price||null,decision,startedAt:t.startedAt,endsAt:t.endsAt,completedAt:Date.now()});saveHistory(h);if(t.creditChallenge){ccDecision(t.item||'',t.price||null,t.reason||'',decision==='Bought it'?'Bought after waiting':'Resisted after waiting');if(decision==='Bought it')ccBreak('Bought after 48-hour wait',t.item,t.price)}setTimers(timers.filter(x=>x.id!==id));renderCC()}
 
 function renderHistory(){const h=getHistory();$('historyCount').textContent=h.length+' decision'+(h.length===1?'':'s');$('historyList').innerHTML=h.length?[...h].reverse().map(x=>`<div class="history-item"><div class="row"><strong>${escapeHtml(x.item||'Unspecified purchase')}</strong><strong class="${x.decision==='Bought it'?'gold':'green'}">${escapeHtml(x.decision)}</strong></div><div class="meta">${x.price?money(x.price)+' · ':''}Completed ${new Date(x.completedAt).toLocaleString('en-GB')}</div></div>`).join(''):'Your completed 48-hour decisions will appear here.'}
