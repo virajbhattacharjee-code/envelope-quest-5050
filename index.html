@@ -52,7 +52,7 @@ input,select{width:100%;background:#091715;color:var(--text);border:1px solid va
 const $=id=>document.getElementById(id);
 const KEY='eq5050_state_v1', TIMER='eq5050_48h_timer_v1', TIMERS='eq5050_48h_timers_v2', HISTORY='eq5050_decision_history_v1';
 let state;try{state=JSON.parse(localStorage.getItem(KEY)||'{"saved":[]}')}catch{state={saved:[]}}if(!state||!Array.isArray(state.saved))state={saved:[]};
-let drawn=[];
+let drawn=[];let timerFormOpen=false;
 function money(n){return '£'+Number(n||0).toLocaleString('en-GB',{maximumFractionDigits:2})}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getHistory(){try{const h=JSON.parse(localStorage.getItem(HISTORY)||'[]');return Array.isArray(h)?h:[]}catch{return []}}
@@ -76,8 +76,8 @@ function renderTimers(){
  const active=timers.filter(t=>Number(t.endsAt)>now).length;
  $('activeCount').textContent=active;
  $('awaitingCount').textContent=timers.length-active;
- if(!timers.length){$('timerForm').classList.remove('hidden');$('addTimerBtn').classList.add('hidden');$('addTimerBtn').textContent='＋ Add another timer';}
- else{$('addTimerBtn').classList.remove('hidden');}
+ if(!timers.length){timerFormOpen=false;$('timerForm').classList.remove('hidden');$('addTimerBtn').classList.add('hidden');$('addTimerBtn').textContent='＋ Add another timer';}
+ else{$('timerForm').classList.toggle('hidden',!timerFormOpen);$('addTimerBtn').classList.remove('hidden');$('addTimerBtn').textContent=timerFormOpen?'− Close form':'＋ Add another timer';}
  if(!timers.length){$('timerList').innerHTML='<p class="note">No timers yet. Add your first 48-hour timer above.</p>';return}
  function timerCard(t,front){
   const remaining=Number(t.endsAt)-now,done=remaining<=0;
@@ -90,7 +90,7 @@ function renderTimers(){
 }
 function saveDecision(id,decision){const timers=getTimers(),t=timers.find(x=>x.id===id);if(!t||t.endsAt>Date.now())return;const h=getHistory();h.push({item:t.item||'',price:t.price||null,decision,startedAt:t.startedAt,endsAt:t.endsAt,completedAt:Date.now()});saveHistory(h);setTimers(timers.filter(x=>x.id!==id))}
 function renderHistory(){const h=getHistory();$('historyCount').textContent=h.length+' decision'+(h.length===1?'':'s');$('historyList').innerHTML=h.length?[...h].reverse().map(x=>`<div class="history-item"><div class="row"><strong>${escapeHtml(x.item||'Unspecified purchase')}</strong><strong class="${x.decision==='Bought it'?'gold':'green'}">${escapeHtml(x.decision)}</strong></div><div class="meta">${x.price?money(x.price)+' · ':''}Completed ${new Date(x.completedAt).toLocaleString('en-GB')}</div></div>`).join(''):'Your completed 48-hour decisions will appear here.'}
-$('addTimerBtn').onclick=()=>{const opening=$('timerForm').classList.contains('hidden');$('timerForm').classList.toggle('hidden',!opening);$('addTimerBtn').textContent=opening?'− Close form':'＋ Add another timer';if(opening)$('item').focus()};
-$('startTimer').onclick=()=>{const item=$('item').value.trim(),raw=$('price').value,price=parseFloat(raw);if(raw!==''&&(!Number.isFinite(price)||price<0))return alert('Please enter a valid price.');const now=Date.now(),timers=getTimers();timers.push({id:'t-'+now+'-'+Math.random().toString(36).slice(2,8),startedAt:now,endsAt:now+48*60*60*1000,item,price:Number.isFinite(price)&&price>0?price:null});setTimers(timers);$('item').value='';$('price').value='';$('timerForm').classList.add('hidden');$('addTimerBtn').textContent='＋ Add another timer';renderTimers()};
+$('addTimerBtn').onclick=()=>{timerFormOpen=!timerFormOpen;$('timerForm').classList.toggle('hidden',!timerFormOpen);$('addTimerBtn').textContent=timerFormOpen?'− Close form':'＋ Add another timer';if(timerFormOpen)$('item').focus()};
+$('startTimer').onclick=()=>{const item=$('item').value.trim(),raw=$('price').value,price=parseFloat(raw);if(raw!==''&&(!Number.isFinite(price)||price<0))return alert('Please enter a valid price.');const now=Date.now(),timers=getTimers();timers.push({id:'t-'+now+'-'+Math.random().toString(36).slice(2,8),startedAt:now,endsAt:now+48*60*60*1000,item,price:Number.isFinite(price)&&price>0?price:null});timerFormOpen=false;setTimers(timers);$('item').value='';$('price').value='';$('timerForm').classList.add('hidden');$('addTimerBtn').textContent='＋ Add another timer';renderTimers()};
 render();renderHistory();renderTimers();setInterval(renderTimers,1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
