@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Your 100 Envelope savings challenge">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Envelope Quest 5050</title>
+<style>
+:root{--bg:#0b1220;--panel:#141f31;--panel2:#1b2940;--muted:#9aabc3;--text:#f5f7fb;--green:#38d996;--blue:#64b5ff;--gold:#ffc66d;--line:#293950}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172842 0,#0b1220 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.2px;font-size:20px}.brand span{color:var(--green)}.pill{border:1px solid #36516d;color:#b9cbe1;border-radius:99px;padding:7px 11px;font-size:12px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:28px 0 8px;letter-spacing:-1px}.sub{color:var(--muted);margin:0 0 20px}
+.card{background:linear-gradient(145deg,#18263a,#121d2e);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+.eyebrow{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}.big{font-size:38px;font-weight:850;letter-spacing:-1px;margin:5px 0}.green{color:var(--green)}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:10px;background:#26364d;border-radius:99px;overflow:hidden;margin:14px 0 8px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#29c98b,#8be9bb);border-radius:99px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#0e1929;border-radius:13px;padding:12px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}
+h2{font-size:19px;margin:0 0 6px}.hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cat{border-radius:16px;padding:14px 10px;text-align:left;border:1px solid var(--line);background:#101b2b;color:var(--text);cursor:pointer;min-height:136px}.cat:active{transform:scale(.98)}.cat small{display:block;color:var(--muted);margin:7px 0}.cat strong{font-size:20px}.cat em{font-style:normal;font-size:12px;color:var(--muted)}.cat.small{border-color:#23634f}.cat.medium{border-color:#285a85}.cat.big{border-color:#76552c}
+button{font:inherit}.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:750;cursor:pointer;background:var(--green);color:#092015}.btn.secondary{background:#26374e;color:#eaf1fb;border:1px solid #3b506b}.btn:disabled{opacity:.35;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.picked{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{background:#263b51;border:1px solid #45617d;border-radius:12px;padding:9px 12px;font-weight:750}.chip small{display:block;color:#bbcadb;font-weight:500;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}.env{border:1px solid #293950;border-radius:10px;padding:10px 3px;text-align:center;background:#101b2b;color:#c7d3e2;font-size:13px}.env.done{background:#123b31;border-color:#247a5b;color:#8af0c1}.env.pending{background:#49391e;border-color:#a77832;color:#ffdc9e}
+.tabs{display:flex;gap:6px;overflow:auto;margin-top:12px}.tab{white-space:nowrap;background:#1a2940;color:#b9c8db;border:1px solid #33465f;padding:8px 11px;border-radius:99px}.tab.active{background:#d9f8e9;color:#103322;border-color:#d9f8e9;font-weight:750}
+input{accent-color:var(--green)}.foot{color:#7f91aa;font-size:12px;line-height:1.5;margin:20px 4px}.toast{color:var(--green);font-size:13px;min-height:20px}
+@media(max-width:460px){main{padding:16px 12px 34px}.categories{gap:7px}.cat{padding:12px 8px;min-height:130px}.cat strong{font-size:17px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}.grid{gap:5px}.env{padding:9px 1px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">✦ ENVELOPE <span>QUEST 5050</span></div><div class="pill" id="cyclePill">PAYDAY 1</div></header>
+<h1>Your money.<br><span class="green">Your quest.</span></h1><p class="sub">Build your £5,050 savings pot, one envelope at a time.</p>
+<section class="card">
+ <div class="eyebrow">Total saved</div><div class="big green" id="saved">£0</div>
+ <div class="progress"><div id="bar"></div></div><div class="row muted" style="font-size:13px"><span id="count">0 of 100 envelopes</span><span id="percent">0%</span></div>
+ <div class="stats"><div class="stat"><b id="left">100</b><small>Left to fill</small></div><div class="stat"><b id="remaining">£5,050</b><small>Target remaining</small></div><div class="stat"><b id="thisPay">£0</b><small>Current payday</small></div></div>
+</section>
+<section class="card">
+ <div class="row"><h2>Choose your envelopes</h2><span class="pill"><span id="pickedCount">0</span>/8 picked</span></div>
+ <p class="hint">Pick 2–8 each payday. Randomly draw from any category; no duplicates.</p>
+ <div class="categories">
+  <button class="cat small" data-min="1" data-max="20"><span>🟢 SMALL</span><small>£1–£20</small><strong id="smallLeft">20</strong><em>available</em></button>
+  <button class="cat medium" data-min="21" data-max="60"><span>🔵 MEDIUM</span><small>£21–£60</small><strong id="mediumLeft">40</strong><em>available</em></button>
+  <button class="cat big" data-min="61" data-max="100"><span>🟡 BIG</span><small>£61–£100</small><strong id="bigLeft">40</strong><em>available</em></button>
+ </div>
+ <div class="picked" id="picked"><span class="muted">Your selected envelopes will appear here.</span></div>
+ <div class="row muted" style="font-size:13px"><span>Deposit required for these picks</span><b id="pendingTotal">£0</b></div>
+ <div class="actions"><button class="btn" id="confirm" disabled>✓ Mark as saved</button><button class="btn secondary" id="clear" disabled>Clear picks</button></div>
+ <p class="hint" style="margin:12px 0 0">Only mark envelopes saved after you have actually moved the money into savings.</p>
+ <div class="toast" id="toast" aria-live="polite"></div>
+</section>
+<section class="card">
+ <div class="row"><h2>Envelope collection</h2><span class="pill">100 total</span></div>
+ <div class="tabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="available">Available</button><button class="tab" data-filter="pending">Picked</button><button class="tab" data-filter="done">Saved</button></div>
+ <div class="grid" id="envelopes"></div>
+</section>
+<section class="card">
+ <h2>Challenge settings</h2><p class="hint">Your progress is stored on this phone/browser. Export a backup regularly.</p>
+ <div class="actions"><button class="btn secondary" id="export">Export backup</button><button class="btn secondary" id="importBtn">Import backup</button><button class="btn secondary" id="reset">Reset challenge</button><input type="file" id="importFile" accept="application/json" hidden></div>
+ <p class="hint" style="margin:12px 0 0">Payday cycle advances whenever you mark a batch as saved. Suggested rhythm: every 4 weeks.</p>
+</section>
+<p class="foot">Envelope Quest 5050 is a personal savings tracker, not a bank account. Keep essential bills and expensive debt repayments ahead of optional savings. Never borrow to fill an envelope.</p>
+</main>
+<script>
+const KEY='envelopeQuest5050_v1';
+const fresh=()=>({done:[],pending:[],cycle:1,history:[]});
+let state=load(),filter='all';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch{return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const money=n=>'£'+n.toLocaleString('en-GB');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function available(a,b){return Array.from({length:b-a+1},(_,i)=>a+i).filter(n=>!state.done.includes(n)&&!state.pending.includes(n))}
+function render(){
+ const total=sum(state.done), pending=sum(state.pending), count=state.done.length;
+ document.getElementById('saved').textContent=money(total);
+ document.getElementById('bar').style.width=(total/5050*100)+'%';
+ document.getElementById('count').textContent=count+' of 100 envelopes';
+ document.getElementById('percent').textContent=Math.round(count)+'%';
+ document.getElementById('left').textContent=100-count;
+ document.getElementById('remaining').textContent=money(5050-total);
+ document.getElementById('thisPay').textContent=money(pending);
+ document.getElementById('cyclePill').textContent='PAYDAY '+state.cycle;
+ document.getElementById('pickedCount').textContent=state.pending.length;
+ document.getElementById('pendingTotal').textContent=money(pending);
+ document.getElementById('smallLeft').textContent=available(1,20).length;
+ document.getElementById('mediumLeft').textContent=available(21,60).length;
+ document.getElementById('bigLeft').textContent=available(61,100).length;
+ document.getElementById('confirm').disabled=state.pending.length<2;
+ document.getElementById('clear').disabled=!state.pending.length;
+ const p=document.getElementById('picked');p.innerHTML='';
+ if(!state.pending.length)p.innerHTML='<span class="muted">Your selected envelopes will appear here.</span>';
+ [...state.pending].sort((a,b)=>a-b).forEach(n=>{const el=document.createElement('div');el.className='chip';el.innerHTML=money(n)+'<small>'+(n<=20?'Small':n<=60?'Medium':'Big')+'</small>';p.append(el)});
+ const grid=document.getElementById('envelopes');grid.innerHTML='';
+ for(let n=1;n<=100;n++){const status=state.done.includes(n)?'done':state.pending.includes(n)?'pending':'available';if(filter!=='all'&&filter!==status)continue;const el=document.createElement('div');el.className='env '+(status==='done'?'done':status==='pending'?'pending':'');el.textContent='£'+n;grid.append(el)}
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+}
+document.querySelectorAll('.cat').forEach(btn=>btn.addEventListener('click',()=>{
+ if(state.pending.length>=8){toast('You can pick up to 8 envelopes per payday.');return}
+ const pool=available(+btn.dataset.min,+btn.dataset.max);
+ if(!pool.length){toast('No envelopes left in this category.');return}
+ const n=pool[Math.floor(Math.random()*pool.length)];state.pending.push(n);save();toast('You drew '+money(n)+'!'); 
+}));
+function toast(msg){document.getElementById('toast').textContent=msg}
+document.getElementById('clear').onclick=()=>{state.pending=[];save();toast('Current picks cleared.')};
+document.getElementById('confirm').onclick=()=>{
+ if(state.pending.length<2)return;
+ if(!confirm('Have you actually deposited '+money(sum(state.pending))+' into savings?'))return;
+ state.history.push({payday:state.cycle,amount:sum(state.pending),envelopes:[...state.pending],date:new Date().toISOString()});
+ state.done.push(...state.pending);state.pending=[];state.cycle++;save();toast('Payday completed. Great work!');
+};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='envelope-quest-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.done)||!Array.isArray(d.pending)||!Array.isArray(d.history))throw Error();if(d.done.some(n=>!Number.isInteger(n)||n<1||n>100)||new Set(d.done).size!==d.done.length)throw Error();state={...fresh(),...d};save();toast('Backup restored.')}catch{toast('That backup file is not valid.')}e.target.value=''};
+document.getElementById('reset').onclick=()=>{if(confirm('Permanently reset all saved progress on this device? Export a backup first if needed.')){state=fresh();save();toast('Challenge reset.')}};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
