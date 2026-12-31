@@ -1,11 +1,18 @@
 {
   "name": "2027 Challenge",
   "short_name": "2027 Challenge",
+  "description": "Save £5,050, one envelope at a time.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#071211",
   "theme_color": "#071b1a",
-  "description": "A savings envelope challenge with a 48-hour purchase pause timer.",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
