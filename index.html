@@ -303,7 +303,22 @@ function ccCheck(value){
  return true;
 }
 $('ccConfirmClear').onclick=async()=>{if(!(await askConfirm('Confirm your credit-card balance is £0? The first challenge will start on your selected payday.','Confirm £0 balance')))return;const cc=getCC()||{history:[],decisions:[],checkins:{},cycle:null};cc.initialBalanceConfirmed=true;putCC(cc);renderCC();toast('Zero balance confirmed. Your challenge is ready.')};
-$('ccCheckNo').onclick=()=>{ccCheck('No unnecessary purchase');closeCCModal();showCCMotivation()};$('ccCheckYes').onclick=async()=>{if(await askConfirm('Confirm that you made an unnecessary credit-card purchase? This breaks the challenge.','Confirm purchase')){ccCheck('Yes, unnecessary purchase');closeCCModal()}};$('ccCheckUnsure').onclick=()=>{ccCheck('Not sure');closeCCModal()};
+function finishDailyCheckin(value){
+ // Close the check-in immediately so no nested confirmation can trap the user.
+ closeCCModal();
+ try{
+  ccCheck(value);
+  if(value==='No unnecessary purchase')showCCMotivation();
+  else if(value==='Yes, unnecessary purchase')toast('Your check-in is saved. One difficult day does not erase your progress. You can start fresh with your next decision.');
+  else toast('Your check-in is saved.');
+ }catch(error){
+  console.error('Daily check-in could not be saved:',error);
+  toast('The check-in window was closed, but saving failed. Please try again.');
+ }
+}
+$('ccCheckNo').onclick=()=>finishDailyCheckin('No unnecessary purchase');
+$('ccCheckYes').onclick=()=>finishDailyCheckin('Yes, unnecessary purchase');
+$('ccCheckUnsure').onclick=()=>finishDailyCheckin('Not sure');
 function saveDecision(id,decision){const timers=getTimers(),t=timers.find(x=>x.id===id);if(!t||t.endsAt>Date.now())return;const h=getHistory();h.push({item:t.item||'',price:t.price||null,decision,startedAt:t.startedAt,endsAt:t.endsAt,completedAt:Date.now()});saveHistory(h);if(t.creditChallenge){ccDecision(t.item||'',t.price||null,t.reason||'',decision==='Bought it'?'Bought after waiting':'Resisted after waiting');if(decision==='Bought it')ccBreak('Bought after 48-hour wait',t.item,t.price);else toast('You waited and resisted. '+money(t.price||0)+' protected!');}setTimers(timers.filter(x=>x.id!==id));renderCC();renderProgress()}
 
 function renderHistory(){const h=getHistory();$('historyCount').textContent=h.length+' decision'+(h.length===1?'':'s');$('historyList').innerHTML=h.length?[...h].reverse().map(x=>`<div class="history-item"><div class="row"><strong>${escapeHtml(x.item||'Unspecified purchase')}</strong><strong class="${x.decision==='Bought it'?'gold':'green'}">${escapeHtml(x.decision)}</strong></div><div class="meta">${x.price?money(x.price)+' · ':''}Completed ${new Date(x.completedAt).toLocaleString('en-GB')}</div></div>`).join(''):'Your completed 48-hour decisions will appear here.'}
