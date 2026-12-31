@@ -16,6 +16,7 @@ main{max-width:760px;margin:auto;padding:20px 16px 48px}.brand{display:flex;alig
 button{border:0;border-radius:13px;padding:13px 16px;background:var(--green);color:#062019;font-weight:800;font-size:15px;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
 input,select{width:100%;background:#091715;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;margin:6px 0 12px}label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 7px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.cat small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.envelopes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.env{padding:10px 2px;background:#142925;color:var(--text);border:1px solid var(--line);font-size:13px}.env.done{background:#15513f;color:#bfffe6;text-decoration:line-through}.timer{text-align:center;padding:18px 0}.clock{font-size:clamp(38px,10vw,58px);font-weight:850;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--green)}.hidden{display:none}.note{font-size:13px;color:var(--muted);line-height:1.5}.status{padding:10px 12px;border-radius:12px;background:#142925;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.history-item{padding:12px;background:#142925;border:1px solid var(--line);border-radius:12px;margin:8px 0}.history-item .meta{font-size:12px;color:var(--muted);margin-top:4px}.timer-feature,.timer-queued{padding:15px;background:#142925;border:1px solid var(--line);border-radius:15px;margin:9px 0}.timer-feature{border-color:#287d64}.timer-feature .clock{font-size:clamp(42px,12vw,64px);line-height:1.2;margin:9px 0}.timer-queued .clock{font-size:27px;line-height:1.2;margin:7px 0}
 @media(min-width:560px){.envelopes{grid-template-columns:repeat(10,1fr)}}
+.timer-summary{display:flex;gap:12px;margin:12px 0 4px;flex-wrap:wrap}.timer-stat{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;padding:11px 13px;background:#142925;border:1px solid var(--line);border-radius:12px}.timer-stat strong{font-size:22px;color:var(--green)}.timer-stat span{font-size:13px;color:var(--muted)}#addTimerBtn{margin-bottom:4px}.timer-feature .meta,.timer-queued .meta{margin-top:5px}
 </style>
 </head>
 <body><main>
@@ -39,7 +40,7 @@ input,select{width:100%;background:#091715;color:var(--text);border:1px solid va
  </div>
  <button id="addTimerBtn" class="secondary hidden" style="width:100%;margin-top:12px">＋ Add another timer</button>
  <div class="card" style="margin-top:14px">
-  <div class="row"><h2 style="margin:0">Your timers</h2><strong id="activeTimerCount" class="muted">0 active</strong></div>
+  <h2 style="margin:0">Your timers</h2><div class="timer-summary"><div class="timer-stat"><strong id="activeCount">0</strong><span>Active</span></div><div class="timer-stat"><strong id="awaitingCount">0</strong><span>Awaiting decision</span></div></div>
   <div id="timerList" style="margin-top:10px"><p class="note">No timers yet. Add your first 48-hour timer above.</p></div>
  </div>
  <p class="note">When a countdown ends, that timer will ask whether you bought the item. Essential purchases should not be delayed.</p>
@@ -73,13 +74,14 @@ function fmt(ms){let s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Mat
 function renderTimers(){
  const timers=[...getTimers()].sort((a,b)=>Number(a.endsAt)-Number(b.endsAt)),now=Date.now();
  const active=timers.filter(t=>Number(t.endsAt)>now).length;
- $('activeTimerCount').textContent=active+' active · '+(timers.length-active)+' awaiting decision';
- $('timerForm').classList.toggle('hidden',timers.length>0);
- $('addTimerBtn').classList.toggle('hidden',timers.length===0);
+ $('activeCount').textContent=active;
+ $('awaitingCount').textContent=timers.length-active;
+ if(!timers.length){$('timerForm').classList.remove('hidden');$('addTimerBtn').classList.add('hidden');$('addTimerBtn').textContent='＋ Add another timer';}
+ else{$('addTimerBtn').classList.remove('hidden');}
  if(!timers.length){$('timerList').innerHTML='<p class="note">No timers yet. Add your first 48-hour timer above.</p>';return}
  function timerCard(t,front){
   const remaining=Number(t.endsAt)-now,done=remaining<=0;
-  return '<div class="'+(front?'timer-feature':'timer-queued')+'" data-timer="'+escapeHtml(t.id)+'"><div class="row"><strong>'+escapeHtml(t.item||'Unspecified purchase')+'</strong><strong class="'+(done?'gold':'green')+'">'+(done?'Time is up':'Running')+'</strong></div><div class="clock">'+fmt(remaining)+'</div><div class="meta">'+(t.price?money(t.price)+' · ':'')+'Ends: '+new Date(Number(t.endsAt)).toLocaleString('en-GB')+'</div>'+
+  return '<div class="'+(front?'timer-feature':'timer-queued')+'" data-timer="'+escapeHtml(t.id)+'"><div class="row"><strong>'+escapeHtml(t.item||'Unspecified purchase')+'</strong><strong class="'+(done?'gold':'green')+'">'+(done?'Time is up':'Running')+'</strong></div><div class="clock">'+fmt(remaining)+'</div><div class="meta">'+(t.price?money(t.price):'48-hour purchase pause')+'</div>'+
    (done?'<div class="status" style="margin-top:10px">48 hours are over. Did you buy this item?</div><div class="actions" style="margin-top:8px"><button data-decision="bought" data-id="'+escapeHtml(t.id)+'">Yes, I bought it</button><button class="secondary" data-decision="not" data-id="'+escapeHtml(t.id)+'">No, I didn\'t buy it</button></div>':'<div class="actions" style="margin-top:8px"><button class="secondary" data-cancel="'+escapeHtml(t.id)+'">Cancel this timer</button></div>')+'</div>';
  }
  $('timerList').innerHTML=timerCard(timers[0],true)+timers.slice(1).map(t=>timerCard(t,false)).join('');
@@ -88,7 +90,7 @@ function renderTimers(){
 }
 function saveDecision(id,decision){const timers=getTimers(),t=timers.find(x=>x.id===id);if(!t||t.endsAt>Date.now())return;const h=getHistory();h.push({item:t.item||'',price:t.price||null,decision,startedAt:t.startedAt,endsAt:t.endsAt,completedAt:Date.now()});saveHistory(h);setTimers(timers.filter(x=>x.id!==id))}
 function renderHistory(){const h=getHistory();$('historyCount').textContent=h.length+' decision'+(h.length===1?'':'s');$('historyList').innerHTML=h.length?[...h].reverse().map(x=>`<div class="history-item"><div class="row"><strong>${escapeHtml(x.item||'Unspecified purchase')}</strong><strong class="${x.decision==='Bought it'?'gold':'green'}">${escapeHtml(x.decision)}</strong></div><div class="meta">${x.price?money(x.price)+' · ':''}Completed ${new Date(x.completedAt).toLocaleString('en-GB')}</div></div>`).join(''):'Your completed 48-hour decisions will appear here.'}
-$('addTimerBtn').onclick=()=>{$('timerForm').classList.remove('hidden');$('addTimerBtn').classList.add('hidden');$('item').focus()};
-$('startTimer').onclick=()=>{const item=$('item').value.trim(),raw=$('price').value,price=parseFloat(raw);if(raw!==''&&(!Number.isFinite(price)||price<0))return alert('Please enter a valid price.');const now=Date.now(),timers=getTimers();timers.push({id:'t-'+now+'-'+Math.random().toString(36).slice(2,8),startedAt:now,endsAt:now+48*60*60*1000,item,price:Number.isFinite(price)&&price>0?price:null});setTimers(timers);$('item').value='';$('price').value='';renderTimers()};
+$('addTimerBtn').onclick=()=>{const opening=$('timerForm').classList.contains('hidden');$('timerForm').classList.toggle('hidden',!opening);$('addTimerBtn').textContent=opening?'− Close form':'＋ Add another timer';if(opening)$('item').focus()};
+$('startTimer').onclick=()=>{const item=$('item').value.trim(),raw=$('price').value,price=parseFloat(raw);if(raw!==''&&(!Number.isFinite(price)||price<0))return alert('Please enter a valid price.');const now=Date.now(),timers=getTimers();timers.push({id:'t-'+now+'-'+Math.random().toString(36).slice(2,8),startedAt:now,endsAt:now+48*60*60*1000,item,price:Number.isFinite(price)&&price>0?price:null});setTimers(timers);$('item').value='';$('price').value='';$('timerForm').classList.add('hidden');$('addTimerBtn').textContent='＋ Add another timer';renderTimers()};
 render();renderHistory();renderTimers();setInterval(renderTimers,1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
